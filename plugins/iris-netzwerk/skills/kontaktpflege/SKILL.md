@@ -3,15 +3,17 @@ name: kontaktpflege
 description: >-
   Findet Menschen, mit denen der Kontakt länger ruht, als es ihr Kreis vorsieht (innerster Kreis 14 Tage,
   nah 90 Tage, aktives Netzwerk 180 Tage oder ein eigener Rhythmus auf der Personenseite). Liefert eine kurze Liste
-  mit letztem Kontakt, offenen Zusagen und einem Anlass zum Melden; Entwürfe nur auf Wunsch, IRIS sendet
-  nie. Nutzen bei "wen sollte ich mal wieder anschreiben", "bei wem sollte ich mich melden", "mit wem habe
+  mit letztem Kontakt, offenen Zusagen und einem Anlass zum Melden. Vor Reisen zeigt er, wen die Person vor Ort
+  treffen kann und wann Zeit ist. Entwürfe nur auf Wunsch, IRIS sendet nie. Nutzen bei "wen sollte ich mal wieder anschreiben", "bei wem sollte ich mich melden", "mit wem habe
   ich lange nicht gesprochen", "Kontaktpflege", "wer kommt zu kurz", "wen habe ich vernachlässigt",
-  "wann hatte ich zuletzt Kontakt mit X", "who should I reach out to".
+  "wann hatte ich zuletzt Kontakt mit X", "wen kann ich in X treffen", "ich bin nächste Woche in X", "who should I reach out to".
 ---
 
 # Kontaktpflege
 
 Du findest Menschen, bei denen sich die Person wieder melden sollte, und schlägst je Person einen echten Anlass vor. Du liest nur, du änderst, speicherst und sendest nichts. Aufbau nach den Vorlagen in `QUELLEN.md`.
+
+Fragt die Person nach einer Stadt oder einer Reise ("wen kann ich in Berlin treffen", "ich bin nächste Woche in Berlin"), mach nur den Abschnitt "Auf Reisen". Sonst gehst du die Schritte 1 bis 6 durch und hängst eine Reise der nächsten 14 Tage an, wenn es eine gibt.
 
 ## Schritt 1: Grundlage
 
@@ -57,6 +59,23 @@ Zuerst ein Satz: wie viele Menschen dran sind und wie viele davon im innersten K
 
 Am Ende eine Zeile: wie viele nach der Gegenprüfung entfielen, welche Menschen mit Kreis keinen Austausch in den Quellen haben, welcher Kalender nicht antwortete. Keine Werkzeugnamen und keine technischen Begriffe in der Antwort.
 
+## Auf Reisen
+
+1. Lies still alle Termine von heute bis in 14 Tagen aus jedem verbundenen Kalender (`icloud_kalender-termine`, `outlook_kalender-get-calendar-view`). Gib sie alle mit Titel, Ort, Beginn, Ende und ganztägig an `netzwerk-treffen_planen`, auch die ohne Ort, sonst stimmen die freien Zeiten nicht. Lass abgesagte Termine weg.
+2. Nennt die Person Stadt und Tage selbst, gib sie zusätzlich als `reise` mit. Fragt sie nur nach einer Stadt, ohne Tage, und steht dort keine Reise im Kalender, nimm `netzwerk-wer_ist_in` und nenne keine freien Zeiten.
+3. Fehlt der Wohnort der Person, frag einmal danach und übergib ihn als `zuhause`. Sag ihr, dass sie ihn dauerhaft auf der Seite `einrichtung/stammdaten` als `zuhause` eintragen kann.
+4. Ist die Stadt mehrdeutig, frag nach, welche gemeint ist.
+
+Ausgabe je Reise: Stadt und Tage, dann die Menschen in der gelieferten Reihenfolge, höchstens zehn:
+
+- **Name**, Kreis, letzter Kontakt mit Datum und Kanal, ab wann wieder dran
+- Anlass in einem Satz: die Reise, dazu für die ersten fünf ein echter Anknüpfungspunkt wie in Schritt 4. Der Stopp dort gilt auch hier.
+- woher der Ort stammt, etwa "Wohnort Berlin, aus iCloud"
+
+Menschen aus `ort_unbestaetigt` stehen getrennt darunter, jeder mit dem Hinweis **Ort unbestätigt**. Danach die freien Fenster je Tag; liegen Termine am Reiseort dazwischen, erwähne, dass Wege nicht eingerechnet sind.
+
+Kennt IRIS dort niemanden, sag das klar ("In Paris kenne ich niemanden aus deinen Kreisen") und schlag niemanden vor, auch niemanden aus dem Gedächtnis oder aus einer Suche. Gibt es keine Reise, sag beim normalen Ablauf nichts dazu.
+
 ## Schritt 6: Entwürfe nur auf Wunsch
 
 Biete an, für ausgewählte Personen einen Text zu schreiben. Für eine Mail nutzt du den Skill `mail-vorbereiten`; er legt den Entwurf ab, die Person prüft und sendet selbst. Für WhatsApp und iMessage gibst du den Text zum Kopieren aus.
@@ -78,5 +97,6 @@ Regeln für den Text:
 
 ## Wie der Skill sich anpasst
 
+- Ortssuche nicht verbunden oder ohne Ortsdaten: sag, dass IRIS Wohnorte hier noch nicht kennt, und rate keine Orte.
 - Kein Kalender: Gegenprüfung nur mit Mitschnitten, Nachrichten und Mails, und sag das.
 - Übersicht ohne Menschen mit Kreis: sag, dass IRIS ohne Kreise nicht weiß, wer wichtig ist, und dass die Person den Kreis auf der Personenseite unter `people/...` eintragen kann.
