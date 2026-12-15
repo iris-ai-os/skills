@@ -4,16 +4,16 @@ description: >-
   Findet Menschen, mit denen der Kontakt länger ruht, als es ihr Kreis vorsieht (innerster Kreis 14 Tage,
   nah 90 Tage, aktives Netzwerk 180 Tage oder ein eigener Rhythmus auf der Personenseite). Liefert eine kurze Liste
   mit letztem Kontakt, offenen Zusagen und einem Anlass zum Melden. Vor Reisen zeigt er, wen die Person vor Ort
-  treffen kann und wann Zeit ist. Entwürfe nur auf Wunsch, IRIS sendet nie. Nutzen bei "wen sollte ich mal wieder anschreiben", "bei wem sollte ich mich melden", "mit wem habe
+  treffen kann und wann Zeit ist. Nennt, wer die Person mit jemandem bekannt machen kann. Entwürfe nur auf Wunsch, IRIS sendet nie. Nutzen bei "wen sollte ich mal wieder anschreiben", "bei wem sollte ich mich melden", "mit wem habe
   ich lange nicht gesprochen", "Kontaktpflege", "wer kommt zu kurz", "wen habe ich vernachlässigt",
-  "wann hatte ich zuletzt Kontakt mit X", "wen kann ich in X treffen", "ich bin nächste Woche in X", "who should I reach out to".
+  "wann hatte ich zuletzt Kontakt mit X", "wen kann ich in X treffen", "ich bin nächste Woche in X", "wer kann mich mit X bekannt machen", "wer kennt X", "who should I reach out to".
 ---
 
 # Kontaktpflege
 
 Du findest Menschen, bei denen sich die Person wieder melden sollte, und schlägst je Person einen echten Anlass vor. Du liest nur, du änderst, speicherst und sendest nichts. Aufbau nach den Vorlagen in `QUELLEN.md`.
 
-Fragt die Person nach einer Stadt oder einer Reise ("wen kann ich in Berlin treffen", "ich bin nächste Woche in Berlin"), mach nur den Abschnitt "Auf Reisen". Sonst gehst du die Schritte 1 bis 6 durch und hängst eine Reise der nächsten 14 Tage an, wenn es eine gibt.
+Fragt die Person nach einer Stadt oder einer Reise ("wen kann ich in Berlin treffen", "ich bin nächste Woche in Berlin"), mach nur den Abschnitt "Auf Reisen". Fragt sie, wer sie mit jemandem bekannt machen kann, mach nur den Abschnitt "Weg zu einer Person". Sonst gehst du die Schritte 1 bis 6 durch und hängst eine Reise der nächsten 14 Tage an, wenn es eine gibt.
 
 ## Schritt 1: Grundlage
 
@@ -75,6 +75,16 @@ Ausgabe je Reise: Stadt und Tage, dann die Menschen in der gelieferten Reihenfol
 Menschen aus `ort_unbestaetigt` stehen getrennt darunter, jeder mit dem Hinweis **Ort unbestätigt**. Danach die freien Fenster je Tag; liegen Termine am Reiseort dazwischen, erwähne, dass Wege nicht eingerechnet sind.
 
 Kennt IRIS dort niemanden, sag das klar ("In Paris kenne ich niemanden aus deinen Kreisen") und schlag niemanden vor, auch niemanden aus dem Gedächtnis oder aus einer Suche. Gibt es keine Reise, sag beim normalen Ablauf nichts dazu.
+
+## Weg zu einer Person
+
+Lies die Seite `pfade` mit `iris-get_page`. IRIS schreibt sie jede Nacht neu: je Mensch, den die Person nicht direkt kennt, der beste Weg über höchstens zwei andere, mit Stärke und Belegen. Darunter steht je Firma, wen sie dort direkt kennt.
+
+1. **Ziel steht in der Tabelle:** Nenne, wen die Person fragen kann (der erste Name im Weg), dann den ganzen Weg. Je Schritt die Belege, etwa "3 gemeinsame Mails, zuletzt am 4. November". Verlinke die Personenseiten.
+2. **Ziel steht nicht in der Tabelle:** Sieh in `kreise` und unter "Wen ich bei welcher Firma direkt kenne" nach. Steht es dort, kennt die Person es direkt; sag das mit dem letzten Kontakt. Sonst sag "Kein Weg über deine Kontakte" und nenne die Menschen, die sie bei der Firma des Ziels kennt. Kennst du die Firma nicht, frag einmal danach.
+3. **Seite fehlt:** Sag in einem Satz, dass die Übersicht der Wege noch fehlt, und hör auf.
+
+Gemeinsame Mails und Termine belegen, dass zwei Menschen miteinander zu tun hatten, nicht, dass sie sich gut kennen. Sag das bei Stärke "schwach" dazu. Rate nie einen Weg, auch nicht aus gleicher Firma, gleicher Stadt, LinkedIn oder aus dem Gedächtnis. Nimm diese Angaben über Dritte nie in einen Entwurf auf. Auf Wunsch schreibst du die Bitte um Vorstellung an den ersten Menschen wie in Schritt 6; sie darf eine Bitte enthalten, nennt aber keine Belege.
 
 ## Schritt 6: Entwürfe nur auf Wunsch
 
